@@ -49,7 +49,8 @@ menu: datasets
         "name": "Global"
       },
       "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
     },
     {
       "@type": "Dataset",
@@ -74,7 +75,8 @@ menu: datasets
         "name": "Global"
       },
       "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
     },
     {
       "@type": "Dataset",
@@ -99,7 +101,8 @@ menu: datasets
         "name": "Global"
       },
       "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
     },
     {
       "@type": "Dataset",
@@ -123,7 +126,8 @@ menu: datasets
         "name": "Global"
       },
       "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
     },
     {
       "@type": "Dataset",
@@ -147,7 +151,8 @@ menu: datasets
         "name": "Global"
       },
       "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
     }
   ]
 }
@@ -262,8 +267,21 @@ Data is provided in standard formats compatible with major blockchain analysis t
 <span class="la la-recycle"></span>
 ### Reusable
 
-Clear licensing and comprehensive documentation enable researchers and developers to reuse our datasets for various applications and analyses.
+An open license (CC BY-SA 4.0) and comprehensive documentation enable researchers and developers to reuse our datasets for various applications and analyses.
 </div>
+</div>
+
+
+<div class="wrapper text-center" markdown="1">
+
+## License & Citation
+
+All our datasets are published under the [Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/){:target="_blank"}. You may share and adapt them, including for commercial purposes, as long as you give appropriate credit and distribute your adaptations under the same license.
+
+If you use our datasets, please cite:
+
+N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, "SoK: Unified Blockchain Data Structure", in _2025 7th International Conference on Blockchain Computing and Applications (BCCA)_, IEEE, 2025, pp. 310–325, doi:[10.1109/BCCA66705.2025.11229695](https://doi.org/10.1109/BCCA66705.2025.11229695){:target="_blank"}.
+
 </div>
 
 

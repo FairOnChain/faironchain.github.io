@@ -2,7 +2,7 @@
 layout: post
 title: 'FairOnChain at BCCA Conference in Dubrovnik'
 img:  '/assets/img/blog/bcca2025.png'
-description: "We present our new paper, _SoK: Blockchain Unified Data Structure_, at the 7th International Conference on Blockchain Computing and Applications (BCCA 2025) in Dubrovnik. This conference aims at to attract work of both researchers and practitioners in the area of cyber-security to share and exchange their experiences and research studies in both academia and industry in the field of blockchain. "
+description: "We present our new paper, _SoK: Unified Blockchain Data Structure_, at the 7th International Conference on Blockchain Computing and Applications (BCCA 2025) in Dubrovnik. This conference aims at to attract work of both researchers and practitioners in the area of cyber-security to share and exchange their experiences and research studies in both academia and industry in the field of blockchain. "
 ---
 
 
@@ -11,7 +11,7 @@ description: "We present our new paper, _SoK: Blockchain Unified Data Structure_
 
 <p><br/></p>
 
-_Title_: SoK: Blockchain Unified Data Structure
+_Title_: SoK: Unified Blockchain Data Structure
 
 _Authors_: Natkamon Tovanich, Madalina I. Sas, Christophe Lebrun, Munthitra Thadthapong, William J Knottenbelt, Arnaud Gaudinat, Marco Mattavelli 
 
