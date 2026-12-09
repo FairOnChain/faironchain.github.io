@@ -31,7 +31,7 @@ menu: datasets
       "@type": "Dataset",
       "name": "Bitcoin On-Chain Data",
       "description": "Complete Bitcoin blockchain data since the genesis block (3 January 2009), extracted from our own node and updated daily: raw blocks, transactions with their inputs and outputs, and witness data (JSON Lines, xz), plus unified tables following the FairOnChain unified data model.",
-      "url": "https://files.deepmining.ch/files/bitcoin/",
+      "url": "https://www.faironchain.org/datasets#bitcoin",
       "dateModified": "2026-12-09",
       "keywords": ["Bitcoin", "BTC", "blockchain", "cryptocurrency"],
       "creator": {
@@ -66,10 +66,6 @@ menu: datasets
       },
       "measurementTechnique": "Extraction from our own blockchain nodes through their JSON-RPC interfaces",
       "temporalCoverage": "2009-01-03/..",
-      "spatialCoverage": {
-        "@type": "Place",
-        "name": "Global"
-      },
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
@@ -78,7 +74,7 @@ menu: datasets
       "@type": "Dataset",
       "name": "Ethereum On-Chain Data",
       "description": "Complete Ethereum blockchain data since the first block (30 July 2015), extracted from our own nodes and updated daily: raw blocks, transactions, traces, logs, native, ERC-20 and ERC-721 transfers and contract creations (CSV, xz), plus unified tables following the FairOnChain unified data model.",
-      "url": "https://files.deepmining.ch/files/ethereum/",
+      "url": "https://www.faironchain.org/datasets#ethereum",
       "dateModified": "2026-12-09",
       "keywords": ["Ethereum", "ETH", "blockchain", "smart contracts", "cryptocurrency"],
       "creator": {
@@ -113,10 +109,6 @@ menu: datasets
       },
       "measurementTechnique": "Extraction from our own blockchain nodes through their JSON-RPC interfaces",
       "temporalCoverage": "2015-07-30/..",
-      "spatialCoverage": {
-        "@type": "Place",
-        "name": "Global"
-      },
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
@@ -125,7 +117,7 @@ menu: datasets
       "@type": "Dataset",
       "name": "Gnosis On-Chain Data",
       "description": "Complete Gnosis Chain data since block 1 (8 October 2018, when the chain launched as xDai Chain), extracted from our own node and updated daily: the same raw tables as Ethereum (CSV, xz), plus unified tables following the FairOnChain unified data model.",
-      "url": "https://files.deepmining.ch/files/gnosis/",
+      "url": "https://www.faironchain.org/datasets#gnosis",
       "dateModified": "2026-12-09",
       "keywords": ["Gnosis", "GNO", "blockchain", "cryptocurrency"],
       "creator": {
@@ -160,10 +152,6 @@ menu: datasets
       },
       "measurementTechnique": "Extraction from our own blockchain nodes through their JSON-RPC interfaces",
       "temporalCoverage": "2018-10-08/..",
-      "spatialCoverage": {
-        "@type": "Place",
-        "name": "Global"
-      },
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
@@ -172,7 +160,7 @@ menu: datasets
       "@type": "Dataset",
       "name": "Hoodi Testnet Data",
       "description": "Complete data of Hoodi, the Ethereum testnet for validators and staking that replaced Holesky, since its launch on 17 March 2025, extracted from our own node and updated daily: the same raw tables as Ethereum (CSV, xz), plus unified tables following the FairOnChain unified data model.",
-      "url": "https://files.deepmining.ch/files/hoodi/",
+      "url": "https://www.faironchain.org/datasets#hoodi-testnet",
       "dateModified": "2026-12-09",
       "keywords": ["Hoodi", "testnet", "blockchain", "cryptocurrency"],
       "creator": {
@@ -207,10 +195,6 @@ menu: datasets
       },
       "measurementTechnique": "Extraction from our own blockchain nodes through their JSON-RPC interfaces",
       "temporalCoverage": "2025-03-17/..",
-      "spatialCoverage": {
-        "@type": "Place",
-        "name": "Global"
-      },
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
@@ -219,7 +203,7 @@ menu: datasets
       "@type": "Dataset",
       "name": "Holesky Testnet Data",
       "description": "Archive of Holesky, the Ethereum testnet retired in 2025 and replaced by Hoodi: raw data from 28 September 2023 to 9 March 2025 (block 3,420,289), with the same raw tables as Ethereum (CSV, xz). No unified data and no further updates.",
-      "url": "https://files.deepmining.ch/files/holesky/",
+      "url": "https://www.faironchain.org/datasets#holesky-testnet-archived",
       "dateModified": "2025-03-09",
       "keywords": ["Holesky", "Ethereum", "testnet", "blockchain", "cryptocurrency"],
       "creator": {
@@ -246,10 +230,6 @@ menu: datasets
       },
       "measurementTechnique": "Extraction from our own blockchain nodes through their JSON-RPC interfaces",
       "temporalCoverage": "2023-09-28/2025-03-09",
-      "spatialCoverage": {
-        "@type": "Place",
-        "name": "Global"
-      },
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695"
@@ -258,7 +238,8 @@ menu: datasets
       "@type": "Dataset",
       "name": "Open Prices",
       "description": "Crypto-asset prices read directly from Ethereum mainnet by our own node since December 2019: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and every swap of selected Uniswap, SushiSwap and Curve pools, with the provenance of each row. Plain CSV files with UTC timestamps, updated daily.",
-      "url": "https://fair.deepmining.ch/",
+      "url": "https://www.faironchain.org/datasets#open-prices",
+      "sameAs": "https://fair.deepmining.ch/ethereum",
       "dateModified": "2026-12-09",
       "keywords": ["prices", "crypto-asset prices", "Chainlink", "Uniswap", "SushiSwap", "Curve", "DeFi", "Ethereum"],
       "creator": {
@@ -328,7 +309,7 @@ Sizes measured in December 2026. Extraction runs every day and unification follo
 <div class="col-1-of-2 text-center" markdown="1">
 <img src="/assets/img/datasets/bitcoin.png" alt="Bitcoin" style="width: 120px; height: 120px; margin: 20px auto; display: block;" />
 
-### Bitcoin
+### Bitcoin {#bitcoin}
 
 Raw blocks, transactions with their inputs and outputs, and witness data from our Bitcoin node since the genesis block, plus the unified tables. Updated daily.
 
@@ -338,7 +319,7 @@ Raw blocks, transactions with their inputs and outputs, and witness data from ou
 <div class="col-1-of-2 text-center" markdown="1">
 <img src="/assets/img/datasets/ethereum.png" alt="Ethereum" style="width: 120px; height: 120px; margin: 20px auto; display: block;" />
 
-### Ethereum
+### Ethereum {#ethereum}
 
 Raw blocks, transactions, traces, logs, native and token (ERC-20, ERC-721) transfers and contract creations since the first block, plus the unified tables. Updated daily.
 
@@ -348,7 +329,7 @@ Raw blocks, transactions, traces, logs, native and token (ERC-20, ERC-721) trans
 <div class="col-1-of-2 text-center" markdown="1">
 <img src="/assets/img/datasets/gnosis.png" alt="Gnosis" style="width: 120px; height: 120px; margin: 20px auto; display: block;" />
 
-### Gnosis
+### Gnosis {#gnosis}
 
 The same tables as Ethereum, since block 1 (8 October 2018, when the chain launched as xDai Chain), plus the unified tables. Updated daily.
 
@@ -358,7 +339,7 @@ The same tables as Ethereum, since block 1 (8 October 2018, when the chain launc
 <div class="col-1-of-2 text-center" markdown="1">
 <img src="/assets/img/datasets/ethereum.png" alt="Hoodi" style="width: 120px; height: 120px; margin: 20px auto; display: block;" />
 
-### Hoodi Testnet
+### Hoodi Testnet {#hoodi-testnet}
 
 The Ethereum testnet for validators and staking, which replaced Holesky. The same tables as Ethereum since its launch on 17 March 2025, plus the unified tables. Updated daily.
 
@@ -370,7 +351,7 @@ The Ethereum testnet for validators and staking, which replaced Holesky. The sam
 <div class="col-1-of-2 text-center" markdown="1">
 <img src="/assets/img/datasets/ethereum.png" alt="Holesky" style="width: 120px; height: 120px; margin: 20px auto; display: block;" />
 
-### Holesky Testnet (archived)
+### Holesky Testnet (archived) {#holesky-testnet-archived}
 
 The Ethereum testnet retired in 2025 and replaced by Hoodi. Raw data from 28 September 2023 to 9 March 2025 (block 3,420,289). No unified data and no further updates.
 
@@ -387,9 +368,9 @@ The Ethereum testnet retired in 2025 and replaced by Hoodi. Raw data from 28 Sep
 
 - Each network has a folder with a `raw/` and a `unified/` subfolder, then one folder per day, for example `ethereum/raw/2025/11/3/`, `bitcoin/raw/2025/11/01/` or `ethereum/unified/2025/11/01/`. Month and day folders are zero-padded for Bitcoin and for unified data, not for raw EVM data.
 - File names give the network, the table and the block range: `ethereum__transactions__23715079_to_23722235.csv.xz` (raw EVM), `blocks_00921683_00921820.json.xz` (raw Bitcoin), `ethereum__abstract_transaction__26488469_to_26495642.csv.xz` (unified).
-- Files are compressed with xz, and most tools read them directly: `pandas.read_csv("ethereum__blocks__23715079_to_23722235.csv.xz")`. Raw Bitcoin files hold one JSON object per line: `pandas.read_json(path, lines=True)`.
+- Files are compressed with xz, except the account registries (`<network>__abstract_account.csv` in `unified/`), and most tools read them directly: `pandas.read_csv("ethereum__blocks__23715079_to_23722235.csv.xz")`. Raw Bitcoin files hold one JSON object per line: `pandas.read_json(path, lines=True)`.
 - Ethereum and Gnosis have a folder named `1970`. It holds block 0 (the genesis block), whose timestamp is 0.
-- Every network folder has a `README.md` that lists its tables and columns, and a `LICENSE.md`. The tables and their columns are described on the [data schema](/schema) page, and common questions are answered in the [FAQ](/faq).
+- Every network folder has a `LICENSE.md`. Each `raw/` and `unified/` subfolder, and `ethereum/prices/`, has a `README.md` that lists its tables and columns, for example `ethereum/raw/README.md`. The tables and their columns are also described on the [data schema](/schema) page, and common questions are answered in the [FAQ](/faq).
 
 ## How to download
 
@@ -411,7 +392,7 @@ Each dataset is described in the [MLCommons Croissant](https://mlcommons.org/cro
 
 This page also carries schema.org Dataset metadata, read by search engines such as Google Dataset Search, and [llms.txt](/llms.txt) summarises the site for AI assistants.
 
-## Open Prices
+## Open Prices {#open-prices}
 
 Open Prices is a companion dataset of crypto-asset prices (ETH, LINK, UNI, AAVE, COMP and stablecoins), read directly from Ethereum mainnet since December 2019: Chainlink oracle rounds and swap events of Uniswap, SushiSwap and Curve pools. It is published as plain CSV files with UTC timestamps (36 GB), updated daily, in `ethereum/prices/` on the file server, and documented at [fair.deepmining.ch](https://fair.deepmining.ch/){:target="_blank"}. The same prices are served by the OpenPrice API, documented at [gateway.deepmining.ch/docs](https://gateway.deepmining.ch/docs/){:target="_blank"}; API keys are available on request.
 
@@ -431,7 +412,7 @@ Our datasets are designed following the FAIR principles to ensure maximum usabil
 <span class="la la-search"></span>
 ### Findable
 
-Every dataset is described with schema.org metadata on this page and in the Croissant format, and every network folder has its own README. Each network has a dedicated folder with a predictable structure and predictable file names.
+Every dataset is described with schema.org metadata on this page and in the Croissant format, and every data folder has its own README. Each network has a dedicated folder with a predictable structure and predictable file names.
 </div>
 
 <div class="col-1-of-2 text-center" markdown="1">

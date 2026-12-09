@@ -25,7 +25,7 @@ faq:
   - q: In which format are the files, and how do I read them?
     a: >-
       Raw EVM data and unified data are CSV files; raw Bitcoin data is JSON Lines (one JSON object per line).
-      All files are compressed with xz, and most tools read them directly, for example `pandas.read_csv(path)` or `pandas.read_json(path, lines=True)`.
+      All files are compressed with xz, except the account registries (`<network>__abstract_account.csv`), and most tools read them directly, for example `pandas.read_csv(path)` or `pandas.read_json(path, lines=True)`.
       Amounts are exact integers in the smallest unit (satoshi, wei): read them as strings or arbitrary-precision integers.
   - q: Is there machine-readable metadata?
     a: >-

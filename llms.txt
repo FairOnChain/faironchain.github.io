@@ -6,7 +6,7 @@ Key facts:
 
 - License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Commercial use is allowed with attribution; adaptations of the data must be shared under the same license.
 - Citation: N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, "SoK: Unified Blockchain Data Structure", in 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, doi:10.1109/BCCA66705.2025.11229695.
-- Formats: raw EVM data and unified data are CSV; raw Bitcoin data is JSON Lines. All files are compressed with xz. Amounts are exact integers in the smallest unit (satoshi, wei).
+- Formats: raw EVM data and unified data are CSV; raw Bitcoin data is JSON Lines. All files are compressed with xz, except the account registries (`<network>/unified/<network>__abstract_account.csv`). Amounts are exact integers in the smallest unit (satoshi, wei).
 - Layout on the file server: `<network>/raw/<year>/<month>/<day>/` and `<network>/unified/<year>/<month>/<day>/`, with file names that give the table and the block range, for example `ethereum/raw/2025/11/3/ethereum__blocks__23715079_to_23722235.csv.xz`.
 - Download: https://files.deepmining.ch/ needs no account. Scripts first get an anonymous token with `POST https://files.deepmining.ch/api/login` (empty JSON body `{}`), then send it in the `X-Auth` header: `GET https://files.deepmining.ch/api/resources/<path>/` lists a folder in JSON, `GET https://files.deepmining.ch/api/raw/<path>` downloads a file. An HTTP 403 means the client address is blocked by our front proxy: contact the team.
 - Total size: about 5.9 TB compressed (December 2026).
@@ -17,7 +17,7 @@ Key facts:
 - [Data schema](https://www.faironchain.org/schema): tables and columns of the raw Bitcoin and EVM data and of the unified data model (schema versions 1 and 2), identifiers and accounting rules
 - [FAQ](https://www.faironchain.org/faq): common questions about coverage, formats, download, updates, license and citation
 - [Croissant metadata](https://www.faironchain.org/croissant/ethereum.json): files, tables and column types of each dataset in the MLCommons Croissant 1.1 format; one file per dataset: [bitcoin.json](https://www.faironchain.org/croissant/bitcoin.json), [ethereum.json](https://www.faironchain.org/croissant/ethereum.json), [gnosis.json](https://www.faironchain.org/croissant/gnosis.json), [hoodi.json](https://www.faironchain.org/croissant/hoodi.json), [holesky.json](https://www.faironchain.org/croissant/holesky.json)
-- [File server](https://files.deepmining.ch/): all datasets; one folder per network, each with a README.md that lists its tables and columns, and a LICENSE.md
+- [File server](https://files.deepmining.ch/): all datasets; one folder per network with its LICENSE.md; each `raw/` and `unified/` subfolder, and `ethereum/prices/`, has a README.md that lists its tables and columns, for example `ethereum/raw/README.md`
 
 ## Prices
 
