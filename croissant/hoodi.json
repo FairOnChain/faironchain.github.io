@@ -1,0 +1,3779 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Hoodi Testnet Data",
+  "description": "Complete data of Hoodi, the Ethereum testnet for validators and staking that replaced Holesky, since its launch on 17 March 2025, extracted from our own node and updated daily: the same raw tables as Ethereum, plus unified tables following the FairOnChain unified data model. Files are in one folder per day (hoodi/raw/<year>/<month>/<day>/ and hoodi/unified/<year>/<month>/<day>/) on https://files.deepmining.ch/ and are compressed with xz. The file server is open (no account); scripts first get an anonymous token with POST /api/login, then send it in the X-Auth header: /api/resources/<path>/ lists a folder and /api/raw/<path> downloads a file. Paths in this file are relative to https://files.deepmining.ch/files/hoodi/. Tables and rules: https://www.faironchain.org/schema",
+  "url": "https://www.faironchain.org/datasets",
+  "sameAs": "https://files.deepmining.ch/files/hoodi/",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "FairOnChain",
+    "url": "https://www.faironchain.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FairOnChain",
+    "url": "https://www.faironchain.org"
+  },
+  "citeAs": "@inproceedings{tovanich2025sok, author = {Tovanich, Natkamon and Sas, Madalina I. and Lebrun, Christophe and Thadthapong, Munthitra and Knottenbelt, William J. and Gaudinat, Arnaud and Mattavelli, Marco}, title = {{SoK}: Unified Blockchain Data Structure}, booktitle = {2025 7th International Conference on Blockchain Computing and Applications (BCCA)}, publisher = {IEEE}, year = {2025}, pages = {310--325}, doi = {10.1109/BCCA66705.2025.11229695}}",
+  "keywords": [
+    "Hoodi",
+    "Ethereum",
+    "testnet",
+    "blockchain",
+    "EVM",
+    "on-chain data"
+  ],
+  "inLanguage": "en",
+  "temporalCoverage": "2025-03-17/..",
+  "dateModified": "2026-12-09",
+  "isLiveDataset": true,
+  "distribution": [
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-blocks-files",
+      "name": "raw-blocks-files",
+      "description": "Raw blocks files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__blocks__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-transactions-files",
+      "name": "raw-transactions-files",
+      "description": "Raw transactions files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__transactions__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-traces-files",
+      "name": "raw-traces-files",
+      "description": "Raw traces files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__traces__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-logs-files",
+      "name": "raw-logs-files",
+      "description": "Raw logs files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__logs__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-native_transfers-files",
+      "name": "raw-native_transfers-files",
+      "description": "Raw native_transfers files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__native_transfers__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-erc20_transfers-files",
+      "name": "raw-erc20_transfers-files",
+      "description": "Raw erc20_transfers files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__erc20_transfers__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-erc721_transfers-files",
+      "name": "raw-erc721_transfers-files",
+      "description": "Raw erc721_transfers files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__erc721_transfers__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-contracts-files",
+      "name": "raw-contracts-files",
+      "description": "Raw contracts files (CSV compressed with xz), one per day",
+      "encodingFormat": "text/csv",
+      "includes": "raw/*/*/*/hoodi__contracts__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_block-files",
+      "name": "unified-abstract_block-files",
+      "description": "Unified abstract_block files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/hoodi__abstract_block__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_transaction-files",
+      "name": "unified-abstract_transaction-files",
+      "description": "Unified abstract_transaction files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/hoodi__abstract_transaction__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_token_transfer-files",
+      "name": "unified-abstract_token_transfer-files",
+      "description": "Unified abstract_token_transfer files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/hoodi__abstract_token_transfer__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_event-files",
+      "name": "unified-abstract_event-files",
+      "description": "Unified abstract_event files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/hoodi__abstract_event__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_fee-files",
+      "name": "unified-abstract_fee-files",
+      "description": "Unified abstract_fee files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/hoodi__abstract_fee__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_fee_movement-files",
+      "name": "unified-abstract_fee_movement-files",
+      "description": "Unified abstract_fee_movement files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/hoodi__abstract_fee_movement__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "registry-abstract_ledger-files",
+      "name": "registry-abstract_ledger-files",
+      "description": "Registry: One row per network",
+      "encodingFormat": "text/csv",
+      "includes": "unified/abstract_ledger.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "registry-abstract_account-files",
+      "name": "registry-abstract_account-files",
+      "description": "Registry: Accounts seen on the network",
+      "encodingFormat": "text/csv",
+      "includes": "unified/hoodi__abstract_account.csv"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "registry-abstract_token-files",
+      "name": "registry-abstract_token-files",
+      "description": "Registry: Tokens seen on the network, including the native coin",
+      "encodingFormat": "text/csv",
+      "includes": "unified/hoodi__abstract_token.csv.xz"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-blocks",
+      "name": "raw-blocks",
+      "description": "Raw data: Block headers",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/parent_hash",
+          "name": "parent_hash",
+          "description": "Hash of the parent block",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "parent_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/uncles_hash",
+          "name": "uncles_hash",
+          "description": "Hash of the list of uncle (ommer) blocks",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "uncles_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/author",
+          "name": "author",
+          "description": "Block beneficiary: the miner before the Merge, the fee recipient after it",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "author"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/state_root",
+          "name": "state_root",
+          "description": "Root of the state trie",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "state_root"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/transactions_root",
+          "name": "transactions_root",
+          "description": "Root of the transactions trie",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "transactions_root"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/receipts_root",
+          "name": "receipts_root",
+          "description": "Root of the receipts trie",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "receipts_root"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/gas_used",
+          "name": "gas_used",
+          "description": "Gas used by all transactions of the block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "gas_used"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/gas_limit",
+          "name": "gas_limit",
+          "description": "Gas limit of the block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "gas_limit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/extra_data",
+          "name": "extra_data",
+          "description": "Extra data set by the block producer (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "extra_data"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/logs_bloom",
+          "name": "logs_bloom",
+          "description": "Bloom filter of the block logs (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "logs_bloom"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/timestamp",
+          "name": "timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/difficulty",
+          "name": "difficulty",
+          "description": "Proof-of-work difficulty (0 after the Merge)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "difficulty"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/total_difficulty_binary",
+          "name": "total_difficulty_binary",
+          "description": "Total difficulty up to this block, as raw bytes (hex); empty in recent files",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "total_difficulty_binary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/total_difficulty_string",
+          "name": "total_difficulty_string",
+          "description": "Total difficulty up to this block, exact integer written in decimal; read it as a string or an arbitrary-precision integer; empty in recent files",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "total_difficulty_string"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/total_difficulty_f64",
+          "name": "total_difficulty_f64",
+          "description": "Total difficulty up to this block, approximate; empty in recent files",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "total_difficulty_f64"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/size",
+          "name": "size",
+          "description": "Block size in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/mix_hash",
+          "name": "mix_hash",
+          "description": "Mix hash (proof of work) or RANDAO value (proof of stake)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "mix_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/nonce",
+          "name": "nonce",
+          "description": "Proof-of-work nonce (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "nonce"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/base_fee_per_gas",
+          "name": "base_fee_per_gas",
+          "description": "Base fee per gas in wei (EIP-1559, empty before the London upgrade)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "base_fee_per_gas"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/withdrawals_root",
+          "name": "withdrawals_root",
+          "description": "Root of the withdrawals trie (empty before the Shanghai upgrade)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "withdrawals_root"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-transactions",
+      "name": "raw-transactions",
+      "description": "Raw data: Transactions with gas details and status",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/transaction_index",
+          "name": "transaction_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "transaction_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/nonce",
+          "name": "nonce",
+          "description": "Sender nonce",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "nonce"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/from_address",
+          "name": "from_address",
+          "description": "Sender address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "from_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/to_address",
+          "name": "to_address",
+          "description": "Recipient address (empty for a contract creation)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "to_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/value_binary",
+          "name": "value_binary",
+          "description": "Amount as raw big-endian bytes (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "value_binary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/value_string",
+          "name": "value_string",
+          "description": "Amount in the smallest unit (wei for the native token), exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "value_string"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/value_f64",
+          "name": "value_f64",
+          "description": "Amount as an approximate floating-point number",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "value_f64"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/input",
+          "name": "input",
+          "description": "Call data (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "input"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/gas_limit",
+          "name": "gas_limit",
+          "description": "Gas limit of the transaction",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "gas_limit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/gas_used",
+          "name": "gas_used",
+          "description": "Gas used by the transaction",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "gas_used"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/gas_price",
+          "name": "gas_price",
+          "description": "Effective gas price in wei",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "gas_price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/transaction_type",
+          "name": "transaction_type",
+          "description": "Transaction type (0 legacy, 1 EIP-2930, 2 EIP-1559, 3 blob, 4 EIP-7702)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "transaction_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/max_priority_fee_per_gas",
+          "name": "max_priority_fee_per_gas",
+          "description": "Maximum priority fee per gas in wei (EIP-1559)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "max_priority_fee_per_gas"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/max_fee_per_gas",
+          "name": "max_fee_per_gas",
+          "description": "Maximum fee per gas in wei (EIP-1559)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "max_fee_per_gas"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/success",
+          "name": "success",
+          "description": "Whether the transaction succeeded",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "success"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/n_input_bytes",
+          "name": "n_input_bytes",
+          "description": "Size of the call data in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "n_input_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/n_input_zero_bytes",
+          "name": "n_input_zero_bytes",
+          "description": "Number of zero bytes in the call data",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "n_input_zero_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/n_input_nonzero_bytes",
+          "name": "n_input_nonzero_bytes",
+          "description": "Number of non-zero bytes in the call data",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "n_input_nonzero_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/n_rlp_bytes",
+          "name": "n_rlp_bytes",
+          "description": "Size of the RLP-encoded transaction in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "n_rlp_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/timestamp",
+          "name": "timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/r",
+          "name": "r",
+          "description": "Signature value r (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "r"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/s",
+          "name": "s",
+          "description": "Signature value s (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "s"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/v",
+          "name": "v",
+          "description": "Signature value v",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "v"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/blob_gas_used",
+          "name": "blob_gas_used",
+          "description": "Blob gas used (EIP-4844); only in recent files",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "blob_gas_used"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/blob_gas_price",
+          "name": "blob_gas_price",
+          "description": "Blob gas price in wei (EIP-4844); only in recent files",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "blob_gas_price"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/receipt_success",
+          "name": "receipt_success",
+          "description": "Status from the transaction receipt; only in files produced since late October 2026",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "receipt_success"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/execution_outcome_source",
+          "name": "execution_outcome_source",
+          "description": "Source of the success flag; only in files produced since late October 2026",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "column": "execution_outcome_source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-traces",
+      "name": "raw-traces",
+      "description": "Raw data: Execution traces: calls, contract creations and block rewards",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_from",
+          "name": "action_from",
+          "description": "Caller address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_from"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_to",
+          "name": "action_to",
+          "description": "Called address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_to"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_value",
+          "name": "action_value",
+          "description": "Value sent with the call in wei, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_gas",
+          "name": "action_gas",
+          "description": "Gas given to the call",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_gas"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_input",
+          "name": "action_input",
+          "description": "Call data (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_input"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_call_type",
+          "name": "action_call_type",
+          "description": "call, delegatecall, staticcall or callcode",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_call_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_init",
+          "name": "action_init",
+          "description": "Init code of a contract creation (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_init"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_reward_type",
+          "name": "action_reward_type",
+          "description": "Type of a block reward (block or uncle)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_reward_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/action_type",
+          "name": "action_type",
+          "description": "Trace type: call, create, suicide or reward",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "action_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/result_gas_used",
+          "name": "result_gas_used",
+          "description": "Gas used by the call",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "result_gas_used"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/result_output",
+          "name": "result_output",
+          "description": "Returned data (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "result_output"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/result_code",
+          "name": "result_code",
+          "description": "Code of the created contract (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "result_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/result_address",
+          "name": "result_address",
+          "description": "Address of the created contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "result_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/trace_address",
+          "name": "trace_address",
+          "description": "Position of the call in the call tree",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "trace_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/subtraces",
+          "name": "subtraces",
+          "description": "Number of child calls",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "subtraces"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/transaction_index",
+          "name": "transaction_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "transaction_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/error",
+          "name": "error",
+          "description": "Error message when the call failed",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-traces/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-traces-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-logs",
+      "name": "raw-logs",
+      "description": "Raw data: Event logs",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/transaction_index",
+          "name": "transaction_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "transaction_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/log_index",
+          "name": "log_index",
+          "description": "Position of the log in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "log_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/address",
+          "name": "address",
+          "description": "Address of the contract that emitted the log",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/topic0",
+          "name": "topic0",
+          "description": "First topic: the event signature hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "topic0"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/topic1",
+          "name": "topic1",
+          "description": "Second topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "topic1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/topic2",
+          "name": "topic2",
+          "description": "Third topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "topic2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/topic3",
+          "name": "topic3",
+          "description": "Fourth topic",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "topic3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/data",
+          "name": "data",
+          "description": "Non-indexed data (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "data"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/n_data_bytes",
+          "name": "n_data_bytes",
+          "description": "Size of the data in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "n_data_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-logs/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-logs-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-native_transfers",
+      "name": "raw-native_transfers",
+      "description": "Raw data: Transfers of the native token (ETH, xDAI), extracted from traces. Files produced up to October 2026 also have transaction_index, transfer_index, value_binary and value_f64; files produced since November 2026 also have schema_version, event_sid, source_kind, source_index, event_type, trace_address and reward_type",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/from_address",
+          "name": "from_address",
+          "description": "Sender address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "from_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/to_address",
+          "name": "to_address",
+          "description": "Recipient address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "to_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/value_string",
+          "name": "value_string",
+          "description": "Amount in the smallest unit (wei for the native token), exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "value_string"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-native_transfers/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-native_transfers-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-erc20_transfers",
+      "name": "raw-erc20_transfers",
+      "description": "Raw data: ERC-20 Transfer events decoded from logs",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/transaction_index",
+          "name": "transaction_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "transaction_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/log_index",
+          "name": "log_index",
+          "description": "Position of the log in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "log_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/erc20",
+          "name": "erc20",
+          "description": "Address of the token contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "erc20"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/from_address",
+          "name": "from_address",
+          "description": "Sender address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "from_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/to_address",
+          "name": "to_address",
+          "description": "Recipient address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "to_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/value_binary",
+          "name": "value_binary",
+          "description": "Amount as raw big-endian bytes (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "value_binary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/value_string",
+          "name": "value_string",
+          "description": "Amount in the token's base units, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "value_string"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/value_f64",
+          "name": "value_f64",
+          "description": "Amount as an approximate floating-point number",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "value_f64"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc20_transfers/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc20_transfers-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-erc721_transfers",
+      "name": "raw-erc721_transfers",
+      "description": "Raw data: ERC-721 (NFT) Transfer events decoded from logs",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/transaction_index",
+          "name": "transaction_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "transaction_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/log_index",
+          "name": "log_index",
+          "description": "Position of the log in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "log_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/erc20",
+          "name": "erc20",
+          "description": "Address of the token contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "erc20"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/from_address",
+          "name": "from_address",
+          "description": "Sender address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "from_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/to_address",
+          "name": "to_address",
+          "description": "Recipient address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "to_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/token_id_binary",
+          "name": "token_id_binary",
+          "description": "Token id as raw bytes (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "token_id_binary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/token_id_string",
+          "name": "token_id_string",
+          "description": "Token id, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "token_id_string"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/token_id_f64",
+          "name": "token_id_f64",
+          "description": "Token id as an approximate floating-point number",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "token_id_f64"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-erc721_transfers/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-erc721_transfers-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-contracts",
+      "name": "raw-contracts",
+      "description": "Raw data: Contract creations",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/block_hash",
+          "name": "block_hash",
+          "description": "Block hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/create_index",
+          "name": "create_index",
+          "description": "Position of the creation in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "create_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/transaction_hash",
+          "name": "transaction_hash",
+          "description": "Transaction hash (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "transaction_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/contract_address",
+          "name": "contract_address",
+          "description": "Address of the created contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "contract_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/deployer",
+          "name": "deployer",
+          "description": "Sender of the transaction that created the contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "deployer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/factory",
+          "name": "factory",
+          "description": "Address that executed the creation (a factory contract, or the deployer)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "factory"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/init_code",
+          "name": "init_code",
+          "description": "Init code (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "init_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/code",
+          "name": "code",
+          "description": "Runtime bytecode (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/init_code_hash",
+          "name": "init_code_hash",
+          "description": "Hash of the init code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "init_code_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/n_init_code_bytes",
+          "name": "n_init_code_bytes",
+          "description": "Size of the init code in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "n_init_code_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/n_code_bytes",
+          "name": "n_code_bytes",
+          "description": "Size of the runtime bytecode in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "n_code_bytes"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/code_hash",
+          "name": "code_hash",
+          "description": "Hash of the runtime bytecode",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "code_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-contracts/chain_id",
+          "name": "chain_id",
+          "description": "Chain id (1 Ethereum, 100 Gnosis, 560048 Hoodi, 17000 Holesky)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-contracts-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_block",
+      "name": "unified-abstract_block",
+      "description": "Unified data, schema version 2: Blocks (unified model)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/timestamp",
+          "name": "timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/parent_hash",
+          "name": "parent_hash",
+          "description": "Hash of the parent block",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "parent_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/beneficiary_address_sid",
+          "name": "beneficiary_address_sid",
+          "description": "Account that receives the priority fees and rewards",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "beneficiary_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/base_fee_per_gas",
+          "name": "base_fee_per_gas",
+          "description": "Base fee per gas in wei (empty before the London upgrade)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "base_fee_per_gas"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_transaction",
+      "name": "unified-abstract_transaction",
+      "description": "Unified data, schema version 2: Transactions (unified model)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_hash",
+          "name": "tx_hash",
+          "description": "Transaction hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_index",
+          "name": "tx_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_fees",
+          "name": "tx_fees",
+          "description": "Fee paid by the transaction in the smallest unit, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_fees"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_signer",
+          "name": "tx_signer",
+          "description": "Sender: the signing address (EVM) or an address of the spent inputs (Bitcoin)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_signer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/success",
+          "name": "success",
+          "description": "Whether the transaction succeeded (failed transactions still pay their fees)",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "success"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_token_transfer",
+      "name": "unified-abstract_token_transfer",
+      "description": "Unified data, schema version 2: Movements of the native coin and of tokens, including block rewards, as debit and credit legs; fee payments are in abstract_fee_movement",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/transfer_sid",
+          "name": "transfer_sid",
+          "description": "Identifier of the movement leg",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "transfer_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/transfer_index",
+          "name": "transfer_index",
+          "description": "Position of the movement in its transaction",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "transfer_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/amount",
+          "name": "amount",
+          "description": "Amount in the smallest unit of the token, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "amount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/category",
+          "name": "category",
+          "description": "withdrawal (debit leg), deposit (credit leg), mint or burn",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/spender_address_sid",
+          "name": "spender_address_sid",
+          "description": "Account debited, see abstract_account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "spender_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/receiver_address_sid",
+          "name": "receiver_address_sid",
+          "description": "Account credited, see abstract_account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "receiver_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/event_sid",
+          "name": "event_sid",
+          "description": "Identifier of the economic event (v2:<chain_id>:<block_hash>:...)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "event_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/source_kind",
+          "name": "source_kind",
+          "description": "Origin of the event: native (trace), log (token event), reward or fee",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "source_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/source_index",
+          "name": "source_index",
+          "description": "Position of the event in its source (trace path, log index or input/output index)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "source_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/event_type",
+          "name": "event_type",
+          "description": "Type of the event (for example call, create, suicide, erc20, erc721, fee_payer)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "event_type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_event",
+      "name": "unified-abstract_event",
+      "description": "Unified data, schema version 2: Economic events: one row per transfer, reward or fee before the split into legs",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/event_sid",
+          "name": "event_sid",
+          "description": "Identifier of the economic event (v2:<chain_id>:<block_hash>:...)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "event_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/event_type",
+          "name": "event_type",
+          "description": "Type of the event (for example call, create, suicide, erc20, erc721, fee_payer)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "event_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/source_kind",
+          "name": "source_kind",
+          "description": "Origin of the event: native (trace), log (token event), reward or fee",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "source_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/source_index",
+          "name": "source_index",
+          "description": "Position of the event in its source (trace path, log index or input/output index)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "source_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/reward_type",
+          "name": "reward_type",
+          "description": "Type of a block reward (block or uncle)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "reward_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/from_address_sid",
+          "name": "from_address_sid",
+          "description": "Account debited",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "from_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/to_address_sid",
+          "name": "to_address_sid",
+          "description": "Account credited",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "to_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/amount",
+          "name": "amount",
+          "description": "Amount in the smallest unit of the token, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "amount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_event/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_event-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_fee",
+      "name": "unified-abstract_fee",
+      "description": "Unified data, schema version 2: Fee split of each transaction: execution fee, base fee burn, tip to the beneficiary, blob fee burn",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/fee_sid",
+          "name": "fee_sid",
+          "description": "Fee identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "fee_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/payer_address_sid",
+          "name": "payer_address_sid",
+          "description": "Account that pays the fee",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "payer_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/beneficiary_address_sid",
+          "name": "beneficiary_address_sid",
+          "description": "Account that receives the tip",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "beneficiary_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/execution_fee",
+          "name": "execution_fee",
+          "description": "Gas fee in wei, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "execution_fee"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/base_burn",
+          "name": "base_burn",
+          "description": "Burnt base fee in wei, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "base_burn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/beneficiary_tip",
+          "name": "beneficiary_tip",
+          "description": "Tip paid to the beneficiary in wei, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "beneficiary_tip"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/blob_burn",
+          "name": "blob_burn",
+          "description": "Burnt blob fee in wei, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "blob_burn"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/total_fee",
+          "name": "total_fee",
+          "description": "Total fee in wei, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "total_fee"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee/fee_rule",
+          "name": "fee_rule",
+          "description": "Fee rule applied (for example evm-execution-v2)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee-files"
+            },
+            "extract": {
+              "column": "fee_rule"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_fee_movement",
+      "name": "unified-abstract_fee_movement",
+      "description": "Unified data, schema version 2: Fee payments as debit and credit legs (same columns as abstract_token_transfer)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/transfer_sid",
+          "name": "transfer_sid",
+          "description": "Identifier of the movement leg",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "transfer_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/transfer_index",
+          "name": "transfer_index",
+          "description": "Position of the movement in its transaction",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "transfer_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/amount",
+          "name": "amount",
+          "description": "Amount in the smallest unit of the token, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "amount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/category",
+          "name": "category",
+          "description": "withdrawal (debit leg), deposit (credit leg), mint or burn",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/spender_address_sid",
+          "name": "spender_address_sid",
+          "description": "Account debited, see abstract_account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "spender_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/receiver_address_sid",
+          "name": "receiver_address_sid",
+          "description": "Account credited, see abstract_account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "receiver_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/event_sid",
+          "name": "event_sid",
+          "description": "Identifier of the economic event (v2:<chain_id>:<block_hash>:...)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "event_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/source_kind",
+          "name": "source_kind",
+          "description": "Origin of the event: native (trace), log (token event), reward or fee",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "source_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/source_index",
+          "name": "source_index",
+          "description": "Position of the event in its source (trace path, log index or input/output index)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "source_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_fee_movement/event_type",
+          "name": "event_type",
+          "description": "Type of the event (for example call, create, suicide, erc20, erc721, fee_payer)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_fee_movement-files"
+            },
+            "extract": {
+              "column": "event_type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "registry-abstract_ledger",
+      "name": "registry-abstract_ledger",
+      "description": "Registry: One row per network",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/protocol_name",
+          "name": "protocol_name",
+          "description": "Protocol name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "protocol_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/chain_id",
+          "name": "chain_id",
+          "description": "Chain id",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/network_name",
+          "name": "network_name",
+          "description": "Network name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "network_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/is_mainnet",
+          "name": "is_mainnet",
+          "description": "Whether the network is a mainnet",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "is_mainnet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/model_type",
+          "name": "model_type",
+          "description": "account-based or utxo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "model_type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "registry-abstract_account",
+      "name": "registry-abstract_account",
+      "description": "Registry: Accounts seen on the network",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/account_sid",
+          "name": "account_sid",
+          "description": "Account identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "account_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/address",
+          "name": "address",
+          "description": "Address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/type",
+          "name": "type",
+          "description": "Account type (unknown when not determined)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/create_time",
+          "name": "create_time",
+          "description": "First appearance, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "create_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/last_active",
+          "name": "last_active",
+          "description": "Last activity, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "last_active"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/creator_address",
+          "name": "creator_address",
+          "description": "Creator of a contract account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "creator_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/label",
+          "name": "label",
+          "description": "Label",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "registry-abstract_token",
+      "name": "registry-abstract_token",
+      "description": "Registry: Tokens seen on the network, including the native coin",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_address",
+          "name": "token_address",
+          "description": "Address of the token contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_id",
+          "name": "token_id",
+          "description": "Token id (ERC-721)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_symbol",
+          "name": "token_symbol",
+          "description": "Symbol",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_symbol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_standard",
+          "name": "token_standard",
+          "description": "Token standard (erc20, erc721, or native for the native coin)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_standard"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_decimals",
+          "name": "token_decimals",
+          "description": "Number of decimals",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_decimals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

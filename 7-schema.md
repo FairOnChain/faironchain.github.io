@@ -16,6 +16,8 @@ Each network of the [FairOnChain datasets](/datasets) is published in two forms:
 - **Raw data** (`<network>/raw/`): the data as extracted from our own nodes, one file per table and per block range. The EVM networks (Ethereum, Gnosis, Hoodi, Holesky) share the same raw tables; Bitcoin has its own.
 - **Unified data** (`<network>/unified/`): the same activity expressed in one data model for UTXO chains (Bitcoin) and account-based chains (EVM), following the paper [SoK: Unified Blockchain Data Structure](/publications). Holesky has no unified data.
 
+The same tables and columns, with their types, are also available in machine-readable form as [Croissant metadata](/datasets#machine-readable-metadata).
+
 **Amounts are exact integers** in the smallest unit of the native token or token: satoshi for BTC, wei for ETH, base units for tokens. Read them as strings or arbitrary-precision integers: many values overflow 64-bit integers and lose precision as floating-point numbers.
 
 ## Raw EVM data (Ethereum, Gnosis, Hoodi, Holesky)
@@ -25,7 +27,7 @@ CSV files compressed with xz, named `<network>__<table>__<first_block>_to_<last_
 | Table | Content | Columns |
 |---|---|---|
 | `blocks` | Block headers | `block_hash`, `parent_hash`, `uncles_hash`, `author`, `state_root`, `transactions_root`, `receipts_root`, `block_number`, `gas_used`, `gas_limit`, `extra_data`, `logs_bloom`, `timestamp`, `difficulty`, `total_difficulty_binary`, `total_difficulty_string`, `total_difficulty_f64`, `size`, `mix_hash`, `nonce`, `base_fee_per_gas`, `withdrawals_root`, `chain_id` |
-| `transactions` | Transactions with gas details and status | `block_number`, `transaction_index`, `transaction_hash`, `nonce`, `from_address`, `to_address`, `value_binary`, `value_string`, `value_f64`, `input`, `gas_limit`, `gas_used`, `gas_price`, `transaction_type`, `max_priority_fee_per_gas`, `max_fee_per_gas`, `success`, `n_input_bytes`, `n_input_zero_bytes`, `n_input_nonzero_bytes`, `n_rlp_bytes`, `block_hash`, `timestamp`, `r`, `s`, `v`, `chain_id`; recent files add `blob_gas_used` and `blob_gas_price` |
+| `transactions` | Transactions with gas details and status | `block_number`, `transaction_index`, `transaction_hash`, `nonce`, `from_address`, `to_address`, `value_binary`, `value_string`, `value_f64`, `input`, `gas_limit`, `gas_used`, `gas_price`, `transaction_type`, `max_priority_fee_per_gas`, `max_fee_per_gas`, `success`, `n_input_bytes`, `n_input_zero_bytes`, `n_input_nonzero_bytes`, `n_rlp_bytes`, `block_hash`, `timestamp`, `r`, `s`, `v`, `chain_id`; recent files add `blob_gas_used` and `blob_gas_price`, and some files produced since late October 2026 also add `receipt_success` and `execution_outcome_source` |
 | `traces` | Execution traces: calls, contract creations, rewards | `action_from`, `action_to`, `action_value`, `action_gas`, `action_input`, `action_call_type`, `action_init`, `action_reward_type`, `action_type`, `result_gas_used`, `result_output`, `result_code`, `result_address`, `trace_address`, `subtraces`, `transaction_index`, `transaction_hash`, `block_number`, `block_hash`, `error`, `chain_id` |
 | `logs` | Event logs | `block_number`, `block_hash`, `transaction_index`, `log_index`, `transaction_hash`, `address`, `topic0`, `topic1`, `topic2`, `topic3`, `data`, `n_data_bytes`, `chain_id` |
 | `native_transfers` | Transfers of the native token (ETH, xDAI), extracted from traces | Up to October 2026: `block_number`, `block_hash`, `transaction_index`, `transfer_index`, `transaction_hash`, `from_address`, `to_address`, `value_binary`, `value_string`, `value_f64`, `chain_id`. Since November 2026: `schema_version`, `chain_id`, `block_number`, `block_hash`, `transaction_hash`, `event_sid`, `source_kind`, `source_index`, `event_type`, `trace_address`, `reward_type`, `from_address`, `to_address`, `value_string` |
@@ -43,10 +45,11 @@ JSON Lines files (one JSON object per line) compressed with xz, named `<table>_<
 | Table | Content | Fields |
 |---|---|---|
 | `blocks` | Block headers | `hash`, `size`, `stripped_size`, `weight`, `number`, `version`, `merkle_root`, `timestamp`, `nonce`, `bits`, `coinbase_param`, `transaction_count` |
+| `transactions` | Transactions as returned by the node | Same fields as `enriched_transactions`, but the spent inputs have no value, type or addresses |
 | `enriched_transactions` | Transactions with their inputs and outputs | `hash`, `size`, `virtual_size`, `version`, `lock_time`, `block_number`, `block_hash`, `block_timestamp`, `is_coinbase`, `index`, `inputs`, `outputs`, `input_count`, `output_count`, `input_value`, `output_value`, `fee` |
 | `witness` | Segregated witness items, one row per item | `block_hash`, `height`, `block_time`, `block_time_iso`, `txid`, `vin`, `witness_index`, `witness_item_hex` |
 
-Each element of `inputs` has `index`, `spent_transaction_hash`, `spent_output_index`, `script_asm`, `script_hex`, `sequence`, `required_signatures`, `type`, `addresses` and `value`. Each element of `outputs` has `index`, `script_asm`, `script_hex`, `required_signatures`, `type`, `addresses` and `value`.
+Each element of `inputs` has `index`, `spent_transaction_hash`, `spent_output_index`, `script_asm`, `script_hex`, `sequence`, `required_signatures`, `type`, `addresses` and `value`. Each element of `outputs` has `index`, `script_asm`, `script_hex`, `required_signatures`, `type`, `addresses` and `value`. In recent files, each input and output also carries its account identity: `identity_version`, `script_pub_key_hex`, `script_hash`, `script_type`, `identity_kind`, `account_identity`, `canonical_address` and `legacy_script_alias` (and `prevout_script_hex` for inputs).
 
 ## Unified data
 
@@ -99,7 +102,7 @@ The Bitcoin folder also holds `utxo_inputs/` and `utxo_outputs/`: Parquet files 
 
 ### Identifiers in version 2
 
-- A transaction is identified by its block: `v2:<chain_id>:<block_hash>:tx:<tx_hash>`. This keeps apart the historical Bitcoin transactions that share the same hash.
+- Event identifiers start with the block and the transaction: `v2:<chain_id>:<block_hash>:tx:<tx_hash>`. In Bitcoin this is also the transaction identifier (`tx_sid`), which keeps apart the historical transactions that share the same hash; in EVM networks, `tx_sid` is `<chain_id>_<tx_hash>`.
 - Bitcoin input and output events add `:vin:<index>` or `:vout:<index>`.
 - EVM native transfers add `:native:<trace_path>` (the root call is `root`), token transfers add `:log:<original_log_index>`, and block rewards use `v2:<chain_id>:<block_hash>:reward:<reward_payload_hash>:<occurrence>`.
 - Each movement has two legs, marked by a `:w` or `:d` suffix.

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: FairOnChain<br/> FAQ
-description: "Frequently asked questions about the FairOnChain blockchain datasets: coverage, raw and unified data, file formats, download, updates, license and citation."
+description: "Frequently asked questions about the FairOnChain blockchain datasets: coverage, raw and unified data, formats, metadata, download, license and citation."
 permalink: /faq
 hero_video: "/assets/video/globe.mp4"
 footer_menu: faq
@@ -27,6 +27,12 @@ faq:
       Raw EVM data and unified data are CSV files; raw Bitcoin data is JSON Lines (one JSON object per line).
       All files are compressed with xz, and most tools read them directly, for example `pandas.read_csv(path)` or `pandas.read_json(path, lines=True)`.
       Amounts are exact integers in the smallest unit (satoshi, wei): read them as strings or arbitrary-precision integers.
+  - q: Is there machine-readable metadata?
+    a: >-
+      Yes. Each dataset is described in the MLCommons Croissant format, with its files, its tables and the type of every column:
+      [bitcoin.json](/croissant/bitcoin.json), [ethereum.json](/croissant/ethereum.json), [gnosis.json](/croissant/gnosis.json),
+      [hoodi.json](/croissant/hoodi.json), [holesky.json](/croissant/holesky.json) and [prices.json](/croissant/prices.json).
+      The [datasets](/datasets) page also carries schema.org Dataset metadata, and [llms.txt](/llms.txt) summarises the site for AI assistants.
   - q: How do I download the data?
     a: >-
       The file server files.deepmining.ch is open, with no account and no password. In a browser, open a network folder and download files from the web interface.

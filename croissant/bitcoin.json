@@ -1,0 +1,2631 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "name": "Bitcoin On-Chain Data",
+  "description": "Complete Bitcoin blockchain data since the genesis block (3 January 2009), extracted from our own node and updated daily: raw blocks, transactions with their inputs and outputs, and witness data, plus unified tables following the FairOnChain unified data model. Files are in one folder per day (bitcoin/raw/<year>/<month>/<day>/ and bitcoin/unified/<year>/<month>/<day>/) on https://files.deepmining.ch/ and are compressed with xz (raw files are JSON Lines). The file server is open (no account); scripts first get an anonymous token with POST /api/login, then send it in the X-Auth header: /api/resources/<path>/ lists a folder and /api/raw/<path> downloads a file. Paths in this file are relative to https://files.deepmining.ch/files/bitcoin/. Tables and rules: https://www.faironchain.org/schema",
+  "url": "https://www.faironchain.org/datasets",
+  "sameAs": "https://files.deepmining.ch/files/bitcoin/",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "FairOnChain",
+    "url": "https://www.faironchain.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FairOnChain",
+    "url": "https://www.faironchain.org"
+  },
+  "citeAs": "@inproceedings{tovanich2025sok, author = {Tovanich, Natkamon and Sas, Madalina I. and Lebrun, Christophe and Thadthapong, Munthitra and Knottenbelt, William J. and Gaudinat, Arnaud and Mattavelli, Marco}, title = {{SoK}: Unified Blockchain Data Structure}, booktitle = {2025 7th International Conference on Blockchain Computing and Applications (BCCA)}, publisher = {IEEE}, year = {2025}, pages = {310--325}, doi = {10.1109/BCCA66705.2025.11229695}}",
+  "keywords": [
+    "Bitcoin",
+    "BTC",
+    "blockchain",
+    "UTXO",
+    "on-chain data"
+  ],
+  "inLanguage": "en",
+  "temporalCoverage": "2009-01-03/..",
+  "dateModified": "2026-12-09",
+  "isLiveDataset": true,
+  "distribution": [
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-blocks-files",
+      "name": "raw-blocks-files",
+      "description": "Raw blocks files (JSON Lines compressed with xz), one per day",
+      "encodingFormat": "application/jsonlines",
+      "includes": "raw/*/*/*/blocks_*.json.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-transactions-files",
+      "name": "raw-transactions-files",
+      "description": "Raw transactions files (JSON Lines compressed with xz), one per day",
+      "encodingFormat": "application/jsonlines",
+      "includes": "raw/*/*/*/transactions_*.json.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-enriched_transactions-files",
+      "name": "raw-enriched_transactions-files",
+      "description": "Raw enriched_transactions files (JSON Lines compressed with xz), one per day",
+      "encodingFormat": "application/jsonlines",
+      "includes": "raw/*/*/*/enriched_transactions_*.json.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "raw-witness-files",
+      "name": "raw-witness-files",
+      "description": "Raw witness files (JSON Lines compressed with xz), one per day",
+      "encodingFormat": "application/jsonlines",
+      "includes": "raw/*/*/*/witness_*.json.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_block-files",
+      "name": "unified-abstract_block-files",
+      "description": "Unified abstract_block files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/bitcoin__abstract_block__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_transaction-files",
+      "name": "unified-abstract_transaction-files",
+      "description": "Unified abstract_transaction files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/bitcoin__abstract_transaction__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_token_transfer-files",
+      "name": "unified-abstract_token_transfer-files",
+      "description": "Unified abstract_token_transfer files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/bitcoin__abstract_token_transfer__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "unified-abstract_account_identity-files",
+      "name": "unified-abstract_account_identity-files",
+      "description": "Unified abstract_account_identity files (CSV compressed with xz), one per day. Use only day folders that contain a completion receipt (schema version 2); older folders use version 1, with fewer columns and tables",
+      "encodingFormat": "text/csv",
+      "includes": "unified/*/*/*/bitcoin__abstract_account_identity__*.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "registry-abstract_ledger-files",
+      "name": "registry-abstract_ledger-files",
+      "description": "Registry: One row per network",
+      "encodingFormat": "text/csv",
+      "includes": "unified/abstract_ledger.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "registry-abstract_account-files",
+      "name": "registry-abstract_account-files",
+      "description": "Registry: Accounts seen on the network",
+      "encodingFormat": "text/csv",
+      "includes": "unified/bitcoin__abstract_account.csv"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "registry-abstract_token-files",
+      "name": "registry-abstract_token-files",
+      "description": "Registry: Tokens seen on the network, including the native coin",
+      "encodingFormat": "text/csv",
+      "includes": "unified/bitcoin__abstract_token.csv.xz"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "utxo_inputs-files",
+      "name": "utxo_inputs-files",
+      "description": "Parquet files of spent outputs, partitioned by the first two hexadecimal characters of the output transaction hash, one file per day and prefix, from 2009 to 2024",
+      "encodingFormat": "application/x-parquet",
+      "includes": "unified/utxo_inputs/tx_prefix=*/*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "utxo_outputs-files",
+      "name": "utxo_outputs-files",
+      "description": "Parquet files of created outputs, partitioned by the first two hexadecimal characters of the transaction hash, one file per day and prefix, from 2009 to 2024",
+      "encodingFormat": "application/x-parquet",
+      "includes": "unified/utxo_outputs/tx_prefix=*/*.parquet"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-blocks",
+      "name": "raw-blocks",
+      "description": "Raw data: Block headers",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/hash",
+          "name": "hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/size",
+          "name": "size",
+          "description": "Size in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/stripped_size",
+          "name": "stripped_size",
+          "description": "Size without witness data in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.stripped_size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/weight",
+          "name": "weight",
+          "description": "Block weight",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.weight"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/number",
+          "name": "number",
+          "description": "Block height",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/version",
+          "name": "version",
+          "description": "Block version",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/merkle_root",
+          "name": "merkle_root",
+          "description": "Merkle root of the transactions",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.merkle_root"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/timestamp",
+          "name": "timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/nonce",
+          "name": "nonce",
+          "description": "Nonce (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.nonce"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/bits",
+          "name": "bits",
+          "description": "Difficulty target in compact form (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.bits"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/coinbase_param",
+          "name": "coinbase_param",
+          "description": "Coinbase input data (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.coinbase_param"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-blocks/transaction_count",
+          "name": "transaction_count",
+          "description": "Number of transactions",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-blocks-files"
+            },
+            "extract": {
+              "jsonPath": "$.transaction_count"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-transactions",
+      "name": "raw-transactions",
+      "description": "Raw data: Transactions as returned by the node: the value, type and addresses of each spent input are empty",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/hash",
+          "name": "hash",
+          "description": "Transaction id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/size",
+          "name": "size",
+          "description": "Size in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/virtual_size",
+          "name": "virtual_size",
+          "description": "Virtual size in vbytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.virtual_size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/version",
+          "name": "version",
+          "description": "Transaction version",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/lock_time",
+          "name": "lock_time",
+          "description": "Lock time",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.lock_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/block_number",
+          "name": "block_number",
+          "description": "Block height",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/block_timestamp",
+          "name": "block_timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/is_coinbase",
+          "name": "is_coinbase",
+          "description": "Whether this is the coinbase transaction",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.is_coinbase"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/index",
+          "name": "index",
+          "description": "Position in the block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/input_count",
+          "name": "input_count",
+          "description": "Number of inputs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.input_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/output_count",
+          "name": "output_count",
+          "description": "Number of outputs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.output_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/input_value",
+          "name": "input_value",
+          "description": "Total value of the inputs in satoshi",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.input_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/output_value",
+          "name": "output_value",
+          "description": "Total value of the outputs in satoshi",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.output_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/fee",
+          "name": "fee",
+          "description": "Fee in satoshi (inputs minus outputs)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.fee"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/inputs",
+          "name": "inputs",
+          "description": "Transaction inputs",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.inputs"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/index",
+              "name": "index",
+              "description": "Input index",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/spent_transaction_hash",
+              "name": "spent_transaction_hash",
+              "description": "Transaction that created the spent output",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "spent_transaction_hash"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/spent_output_index",
+              "name": "spent_output_index",
+              "description": "Index of the spent output",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "spent_output_index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/script_asm",
+              "name": "script_asm",
+              "description": "Unlocking script (assembly)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_asm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/script_hex",
+              "name": "script_hex",
+              "description": "Unlocking script (hex)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_hex"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/sequence",
+              "name": "sequence",
+              "description": "Sequence number",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "sequence"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/type",
+              "name": "type",
+              "description": "Type of the spent output",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/inputs/value",
+              "name": "value",
+              "description": "Value of the spent output in satoshi",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-transactions/outputs",
+          "name": "outputs",
+          "description": "Transaction outputs",
+          "source": {
+            "fileSet": {
+              "@id": "raw-transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.outputs"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/outputs/index",
+              "name": "index",
+              "description": "Output index",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/outputs/script_asm",
+              "name": "script_asm",
+              "description": "Locking script (assembly)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_asm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/outputs/script_hex",
+              "name": "script_hex",
+              "description": "Locking script (hex)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_hex"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/outputs/type",
+              "name": "type",
+              "description": "Output type (for example pubkeyhash, witness_v1_taproot, nulldata)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-transactions/outputs/value",
+              "name": "value",
+              "description": "Value in satoshi",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-enriched_transactions",
+      "name": "raw-enriched_transactions",
+      "description": "Raw data: Transactions with the value, type and addresses of each spent input filled from the output it spends",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/hash",
+          "name": "hash",
+          "description": "Transaction id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/size",
+          "name": "size",
+          "description": "Size in bytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/virtual_size",
+          "name": "virtual_size",
+          "description": "Virtual size in vbytes",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.virtual_size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/version",
+          "name": "version",
+          "description": "Transaction version",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/lock_time",
+          "name": "lock_time",
+          "description": "Lock time",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.lock_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/block_number",
+          "name": "block_number",
+          "description": "Block height",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/block_timestamp",
+          "name": "block_timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/is_coinbase",
+          "name": "is_coinbase",
+          "description": "Whether this is the coinbase transaction",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.is_coinbase"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/index",
+          "name": "index",
+          "description": "Position in the block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/input_count",
+          "name": "input_count",
+          "description": "Number of inputs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.input_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/output_count",
+          "name": "output_count",
+          "description": "Number of outputs",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.output_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/input_value",
+          "name": "input_value",
+          "description": "Total value of the inputs in satoshi",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.input_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/output_value",
+          "name": "output_value",
+          "description": "Total value of the outputs in satoshi",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.output_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/fee",
+          "name": "fee",
+          "description": "Fee in satoshi (inputs minus outputs)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.fee"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/inputs",
+          "name": "inputs",
+          "description": "Transaction inputs",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.inputs"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/index",
+              "name": "index",
+              "description": "Input index",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/spent_transaction_hash",
+              "name": "spent_transaction_hash",
+              "description": "Transaction that created the spent output",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "spent_transaction_hash"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/spent_output_index",
+              "name": "spent_output_index",
+              "description": "Index of the spent output",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "spent_output_index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/script_asm",
+              "name": "script_asm",
+              "description": "Unlocking script (assembly)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_asm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/script_hex",
+              "name": "script_hex",
+              "description": "Unlocking script (hex)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_hex"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/sequence",
+              "name": "sequence",
+              "description": "Sequence number",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "sequence"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/type",
+              "name": "type",
+              "description": "Type of the spent output",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/inputs/value",
+              "name": "value",
+              "description": "Value of the spent output in satoshi",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-enriched_transactions/outputs",
+          "name": "outputs",
+          "description": "Transaction outputs",
+          "source": {
+            "fileSet": {
+              "@id": "raw-enriched_transactions-files"
+            },
+            "extract": {
+              "jsonPath": "$.outputs"
+            }
+          },
+          "isArray": true,
+          "arrayShape": "-1",
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/outputs/index",
+              "name": "index",
+              "description": "Output index",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "index"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/outputs/script_asm",
+              "name": "script_asm",
+              "description": "Locking script (assembly)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_asm"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/outputs/script_hex",
+              "name": "script_hex",
+              "description": "Locking script (hex)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "script_hex"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/outputs/type",
+              "name": "type",
+              "description": "Output type (for example pubkeyhash, witness_v1_taproot, nulldata)",
+              "dataType": "sc:Text",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "type"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "raw-enriched_transactions/outputs/value",
+              "name": "value",
+              "description": "Value in satoshi",
+              "dataType": "sc:Integer",
+              "source": {
+                "fileSet": {
+                  "@id": "raw-enriched_transactions-files"
+                },
+                "extract": {
+                  "jsonPath": "value"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "raw-witness",
+      "name": "raw-witness",
+      "description": "Raw data: Segregated witness items, one row per item",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/height",
+          "name": "height",
+          "description": "Block height",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/block_time",
+          "name": "block_time",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/block_time_iso",
+          "name": "block_time_iso",
+          "description": "Block time, ISO 8601",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.block_time_iso"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/txid",
+          "name": "txid",
+          "description": "Transaction id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.txid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/vin",
+          "name": "vin",
+          "description": "Input index",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.vin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/witness_index",
+          "name": "witness_index",
+          "description": "Position of the item in the witness stack",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.witness_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "raw-witness/witness_item_hex",
+          "name": "witness_item_hex",
+          "description": "Witness item (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "raw-witness-files"
+            },
+            "extract": {
+              "jsonPath": "$.witness_item_hex"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_block",
+      "name": "unified-abstract_block",
+      "description": "Unified data, schema version 2: Blocks (unified model)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/block_number",
+          "name": "block_number",
+          "description": "Block number (height)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "block_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/timestamp",
+          "name": "timestamp",
+          "description": "Block time, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "timestamp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/parent_hash",
+          "name": "parent_hash",
+          "description": "Hash of the parent block",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "parent_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_block/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_block-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_transaction",
+      "name": "unified-abstract_transaction",
+      "description": "Unified data, schema version 2: Transactions (unified model)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_hash",
+          "name": "tx_hash",
+          "description": "Transaction hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_index",
+          "name": "tx_index",
+          "description": "Position of the transaction in its block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_fees",
+          "name": "tx_fees",
+          "description": "Fee paid by the transaction in the smallest unit, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_fees"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/tx_signer",
+          "name": "tx_signer",
+          "description": "Sender: the signing address (EVM) or an address of the spent inputs (Bitcoin)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "tx_signer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_transaction/legacy_tx_sid",
+          "name": "legacy_tx_sid",
+          "description": "Version 1 identifier, kept for compatibility; not a unique key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_transaction-files"
+            },
+            "extract": {
+              "column": "legacy_tx_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_token_transfer",
+      "name": "unified-abstract_token_transfer",
+      "description": "Unified data, schema version 2: Movements of bitcoin: spent inputs (debit legs) and created outputs (credit legs)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/transfer_sid",
+          "name": "transfer_sid",
+          "description": "Identifier of the movement leg",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "transfer_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/transfer_index",
+          "name": "transfer_index",
+          "description": "Position of the movement in its transaction",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "transfer_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/amount",
+          "name": "amount",
+          "description": "Amount in the smallest unit of the token, exact integer written in decimal; read it as a string or an arbitrary-precision integer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "amount"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/category",
+          "name": "category",
+          "description": "withdrawal (debit leg), deposit (credit leg), mint or burn",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/tx_sid",
+          "name": "tx_sid",
+          "description": "Transaction identifier (empty for block rewards)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "tx_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/spender_address_sid",
+          "name": "spender_address_sid",
+          "description": "Account debited, see abstract_account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "spender_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/receiver_address_sid",
+          "name": "receiver_address_sid",
+          "description": "Account credited, see abstract_account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "receiver_address_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/legacy_transfer_sid",
+          "name": "legacy_transfer_sid",
+          "description": "Version 1 identifier, kept for compatibility; not a unique key",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "legacy_transfer_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/event_sid",
+          "name": "event_sid",
+          "description": "Identifier of the economic event (v2:<chain_id>:<block_hash>:...)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "event_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/block_sid",
+          "name": "block_sid",
+          "description": "Block identifier",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "block_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/block_hash",
+          "name": "block_hash",
+          "description": "Block hash",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "block_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/spender_kind",
+          "name": "spender_kind",
+          "description": "Kind of the debited account identity (address or script)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "spender_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/receiver_kind",
+          "name": "receiver_kind",
+          "description": "Kind of the credited account identity (address or script)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "receiver_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/prevout_tx_hash",
+          "name": "prevout_tx_hash",
+          "description": "Hash of the transaction that created the spent output",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "prevout_tx_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/prevout_index",
+          "name": "prevout_index",
+          "description": "Index of the spent output",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "prevout_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/script_pub_key_hex",
+          "name": "script_pub_key_hex",
+          "description": "Locking script of the output (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "script_pub_key_hex"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_token_transfer/provably_unspendable",
+          "name": "provably_unspendable",
+          "description": "True for OP_RETURN outputs and the genesis output",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_token_transfer-files"
+            },
+            "extract": {
+              "column": "provably_unspendable"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "unified-abstract_account_identity",
+      "name": "unified-abstract_account_identity",
+      "description": "Unified data, schema version 2: Account identities: validated addresses, or script:<sha256 of the locking script> for outputs without a standard address",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/account_sid",
+          "name": "account_sid",
+          "description": "Account identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "account_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/identity_kind",
+          "name": "identity_kind",
+          "description": "address or script",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "identity_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/canonical_address",
+          "name": "canonical_address",
+          "description": "Validated address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "canonical_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/script_hash",
+          "name": "script_hash",
+          "description": "Hash of the locking script",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "script_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/script_pub_key_hex",
+          "name": "script_pub_key_hex",
+          "description": "Locking script (hex)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "script_pub_key_hex"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/script_type",
+          "name": "script_type",
+          "description": "Script type (for example pubkeyhash, witness_v1_taproot)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "script_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/legacy_script_alias",
+          "name": "legacy_script_alias",
+          "description": "Version 1 alias of the script",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "legacy_script_alias"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/schema_version",
+          "name": "schema_version",
+          "description": "Schema version of the row (2)",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "schema_version"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "unified-abstract_account_identity/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unified-abstract_account_identity-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "registry-abstract_ledger",
+      "name": "registry-abstract_ledger",
+      "description": "Registry: One row per network",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/protocol_name",
+          "name": "protocol_name",
+          "description": "Protocol name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "protocol_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/chain_id",
+          "name": "chain_id",
+          "description": "Chain id",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/network_name",
+          "name": "network_name",
+          "description": "Network name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "network_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/is_mainnet",
+          "name": "is_mainnet",
+          "description": "Whether the network is a mainnet",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "is_mainnet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_ledger/model_type",
+          "name": "model_type",
+          "description": "account-based or utxo",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_ledger-files"
+            },
+            "extract": {
+              "column": "model_type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "registry-abstract_account",
+      "name": "registry-abstract_account",
+      "description": "Registry: Accounts seen on the network",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/account_sid",
+          "name": "account_sid",
+          "description": "Account identifier",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "account_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/address",
+          "name": "address",
+          "description": "Address",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/type",
+          "name": "type",
+          "description": "Account type (unknown when not determined)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/create_time",
+          "name": "create_time",
+          "description": "First appearance, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "create_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/last_active",
+          "name": "last_active",
+          "description": "Last activity, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "last_active"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/creator_address",
+          "name": "creator_address",
+          "description": "Creator of a contract account",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "creator_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/label",
+          "name": "label",
+          "description": "Label",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_account/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_account-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "registry-abstract_token",
+      "name": "registry-abstract_token",
+      "description": "Registry: Tokens seen on the network, including the native coin",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_sid",
+          "name": "token_sid",
+          "description": "Token identifier, see abstract_token (the native coin is <ledger>_native)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_sid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_address",
+          "name": "token_address",
+          "description": "Address of the token contract",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_id",
+          "name": "token_id",
+          "description": "Token id (ERC-721)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_symbol",
+          "name": "token_symbol",
+          "description": "Symbol",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_symbol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_standard",
+          "name": "token_standard",
+          "description": "Token standard (erc20, erc721, or native for the native coin)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_standard"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/token_decimals",
+          "name": "token_decimals",
+          "description": "Number of decimals",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "token_decimals"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "registry-abstract_token/ledger_sid",
+          "name": "ledger_sid",
+          "description": "Network identifier, see abstract_ledger (for example ethereum-mainnet)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "registry-abstract_token-files"
+            },
+            "extract": {
+              "column": "ledger_sid"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "utxo_inputs",
+      "name": "utxo_inputs",
+      "description": "Spent outputs, partitioned by the first two hexadecimal characters of the output transaction hash",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_inputs/output_tx_hash",
+          "name": "output_tx_hash",
+          "description": "Transaction that created the output",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_inputs-files"
+            },
+            "extract": {
+              "column": "output_tx_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_inputs/output_index",
+          "name": "output_index",
+          "description": "Output index",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_inputs-files"
+            },
+            "extract": {
+              "column": "output_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_inputs/spending_tx_hash",
+          "name": "spending_tx_hash",
+          "description": "Transaction that spent the output",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_inputs-files"
+            },
+            "extract": {
+              "column": "spending_tx_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_inputs/spent_block",
+          "name": "spent_block",
+          "description": "Height of the spending block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_inputs-files"
+            },
+            "extract": {
+              "column": "spent_block"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_inputs/spent_time",
+          "name": "spent_time",
+          "description": "Time of the spending block, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_inputs-files"
+            },
+            "extract": {
+              "column": "spent_time"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "utxo_outputs",
+      "name": "utxo_outputs",
+      "description": "Created outputs, partitioned by the first two hexadecimal characters of the transaction hash",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_outputs/output_tx_hash",
+          "name": "output_tx_hash",
+          "description": "Transaction that created the output",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_outputs-files"
+            },
+            "extract": {
+              "column": "output_tx_hash"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_outputs/output_index",
+          "name": "output_index",
+          "description": "Output index",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_outputs-files"
+            },
+            "extract": {
+              "column": "output_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_outputs/address",
+          "name": "address",
+          "description": "Address of the output",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_outputs-files"
+            },
+            "extract": {
+              "column": "address"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_outputs/value",
+          "name": "value",
+          "description": "Value in satoshi",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_outputs-files"
+            },
+            "extract": {
+              "column": "value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_outputs/created_block",
+          "name": "created_block",
+          "description": "Height of the creating block",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_outputs-files"
+            },
+            "extract": {
+              "column": "created_block"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "utxo_outputs/created_time",
+          "name": "created_time",
+          "description": "Time of the creating block, Unix time in seconds",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "utxo_outputs-files"
+            },
+            "extract": {
+              "column": "created_time"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

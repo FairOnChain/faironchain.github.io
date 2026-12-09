@@ -16,11 +16,13 @@ Key facts:
 - [Datasets](https://www.faironchain.org/datasets): networks, coverage, sizes, file organisation, download instructions, license and citation; schema.org Dataset metadata
 - [Data schema](https://www.faironchain.org/schema): tables and columns of the raw Bitcoin and EVM data and of the unified data model (schema versions 1 and 2), identifiers and accounting rules
 - [FAQ](https://www.faironchain.org/faq): common questions about coverage, formats, download, updates, license and citation
-- [File server](https://files.deepmining.ch/): all datasets; one folder per network, each with a README.md and a LICENSE.md
+- [Croissant metadata](https://www.faironchain.org/croissant/ethereum.json): files, tables and column types of each dataset in the MLCommons Croissant 1.1 format; one file per dataset: [bitcoin.json](https://www.faironchain.org/croissant/bitcoin.json), [ethereum.json](https://www.faironchain.org/croissant/ethereum.json), [gnosis.json](https://www.faironchain.org/croissant/gnosis.json), [hoodi.json](https://www.faironchain.org/croissant/hoodi.json), [holesky.json](https://www.faironchain.org/croissant/holesky.json)
+- [File server](https://files.deepmining.ch/): all datasets; one folder per network, each with a README.md that lists its tables and columns, and a LICENSE.md
 
 ## Prices
 
-- [Open Prices](https://fair.deepmining.ch/): companion dataset of crypto-asset prices (ETH, LINK, UNI, AAVE, COMP, stablecoins) from Chainlink oracle rounds and Uniswap, SushiSwap and Curve swaps on Ethereum mainnet; CSV files updated daily in `ethereum/prices/` on the file server
+- [Open Prices](https://fair.deepmining.ch/): companion dataset of crypto-asset prices (ETH, LINK, UNI, AAVE, COMP, stablecoins) from Chainlink oracle rounds and Uniswap, SushiSwap and Curve swaps on Ethereum mainnet; CSV files updated daily in `ethereum/prices/` on the file server, since December 2019 (36 GB)
+- [Open Prices Croissant metadata](https://www.faironchain.org/croissant/prices.json): files and columns of every price file, with their types
 - [OpenPrice API documentation](https://gateway.deepmining.ch/docs/): price API served by our gateway; an API key is required and available on request
 - [OpenAPI specification](https://gateway.deepmining.ch/api-docs.json): machine-readable description of the gateway API (OpenAPI 3.0)
 
