@@ -1,6 +1,7 @@
 ---
 layout: page
-title: "FairOnChain<br/>News"
+title: "FairOnChain<br/> News"
+description: "News from the FairOnChain project: papers, conference presentations and releases of open blockchain datasets."
 permalink: /blog
 menu: news 
 hero_video: "/assets/video/globe.mp4"

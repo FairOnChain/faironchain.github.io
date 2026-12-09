@@ -1,11 +1,7 @@
-# robots.txt for https://faironchain.org
+# robots.txt for https://www.faironchain.org
+# All crawlers are welcome, including AI search and training crawlers
+# (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot...).
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://faironchain.org/sitemap.xml
-
-# Disallow common directories that don't need indexing
-Disallow: /assets/
-Disallow: /_site/
-Disallow: /.git/
+Sitemap: https://www.faironchain.org/sitemap.xml

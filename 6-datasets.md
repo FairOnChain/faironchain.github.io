@@ -1,6 +1,7 @@
 ---
 layout: page
-title: FairOnChain<br/>Datasets
+title: FairOnChain<br/> Datasets
+description: "Open blockchain datasets for Bitcoin, Ethereum, Gnosis, Hoodi and Holesky, extracted from FairOnChain's own nodes and published under CC BY-SA 4.0."
 permalink: /datasets
 hero_video: "/assets/video/grid.mp4"
 menu: datasets

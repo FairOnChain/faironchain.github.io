@@ -1,6 +1,7 @@
 ---
 layout: page
-title: FairOnChain<br/>Team
+title: FairOnChain<br/> Team
+description: "Members of the FairOnChain consortium, from EPFL, HEG Geneva (HES-SO), CREST / École Polytechnique, Imperial College London and TU Wien."
 permalink: /team
 hero_video: "/assets/video/net.mp4"
 menu: team

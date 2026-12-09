@@ -4,6 +4,7 @@ title: FairOnChain
 menu: about
 permalink: /
 subtitle: Fair and modular blockchain data infrastructure for open science and society
+description: "FairOnChain: a European CHIST-ERA project building FAIR blockchain data infrastructure, with open datasets for Bitcoin, Ethereum, Gnosis and testnets."
 hero_video: "/assets/video/grid.mp4"
 logo_img: /assets/img/faironchain-white.png
 
@@ -26,8 +27,7 @@ This project is based upon participation in the CHIST-ERA 2022 call for <a href=
 <div class="blue-bg">
 <div class="wrapper text-center" markdown="1">
 
-Datasets on **Bitcoin**, **Ethereum**, **Gnosis**, **Hoodi** and **Holesky** is already available on our public server.
-Please try refreshing the page if you encounter any issues on the server.
+Datasets for **Bitcoin**, **Ethereum**, **Gnosis**, **Hoodi** and **Holesky** are available on our public server.
 
 <br/>
 
