@@ -17,6 +17,11 @@
           <a href="{{ page.permalink }}">{{ page.menu }}</a><br/>
           {% endif %}
         {% endfor %}
+        {% for page in site.pages %}
+          {% if page.footer_menu %}
+          <a href="{{ page.permalink }}">{{ page.footer_menu }}</a><br/>
+          {% endif %}
+        {% endfor %}
       </div>
 
       <div class="col-1-of-3">

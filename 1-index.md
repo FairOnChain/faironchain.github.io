@@ -10,8 +10,42 @@ logo_img: /assets/img/faironchain-white.png
 
 ---
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "FairOnChain",
+  "url": "https://www.faironchain.org/",
+  "logo": "https://www.faironchain.org/assets/img/faironchain.png",
+  "description": "European CHIST-ERA research project building an open, FAIR blockchain data infrastructure, with free datasets for Bitcoin, Ethereum, Gnosis and Ethereum testnets extracted from its own nodes.",
+  "sameAs": ["https://github.com/FairOnChain"],
+  "funder": [
+    {"@type": "Organization", "name": "CHIST-ERA", "url": "https://www.chistera.eu/"},
+    {"@type": "Organization", "name": "Swiss National Science Foundation", "url": "https://www.snf.ch/en"},
+    {"@type": "Organization", "name": "Agence Nationale de la Recherche", "url": "https://anr.fr/"},
+    {"@type": "Organization", "name": "UK Research and Innovation", "url": "https://www.ukri.org/"}
+  ],
+  "member": [
+    {"@type": "Organization", "name": "École Polytechnique Fédérale de Lausanne (EPFL)", "url": "https://www.epfl.ch/"},
+    {"@type": "Organization", "name": "Haute École de Gestion de Genève (HEG)", "url": "https://www.hesge.ch/heg/"},
+    {"@type": "Organization", "name": "HES-SO University of Applied Sciences and Arts Western Switzerland", "url": "https://www.hes-so.ch/en"},
+    {"@type": "Organization", "name": "Institut Polytechnique de Paris", "url": "https://www.ip-paris.fr/"},
+    {"@type": "Organization", "name": "CREST", "url": "https://crest.science/"},
+    {"@type": "Organization", "name": "Blockchain@X", "url": "https://blockchain-polytechnique.com/"},
+    {"@type": "Organization", "name": "Imperial College London", "url": "https://www.imperial.ac.uk/"}
+  ],
+  "subjectOf": {
+    "@type": "ScholarlyArticle",
+    "name": "SoK: Unified Blockchain Data Structure",
+    "url": "https://doi.org/10.1109/BCCA66705.2025.11229695"
+  }
+}
+</script>
+
 <div class="wrapper text-center" markdown="1">
 FairOnChain is an ambitious European collaboration aiming to develop a publicly accessible infrastructure that enables easy access and searchability of **blockchain data** in accordance with the [**FAIR** principles of open science](https://www.go-fair.org/fair-principles/){:target="_blank"}. This infrastructure aims to promote complete transparency and reproducibility of scientific analysis results in the blockchain field, thereby facilitating the growth and collaboration of new and existing applications.
+
+In practice, FairOnChain publishes free blockchain datasets extracted from its own nodes: the full raw data and a [unified data model](/schema) for **Bitcoin** (since 2009), **Ethereum** (since 2015), **Gnosis** (since 2018) and the **Hoodi** testnet, updated daily, plus an archive of the retired **Holesky** testnet. All datasets are published under the CC BY-SA 4.0 license. See the [datasets](/datasets), the [FAQ](/faq) and the [publications](/publications).
 
 This project is based upon participation in the CHIST-ERA 2022 call for <a href="https://www.chistera.eu/call-ord-announcement" target="_blank">Open & Re-usable Research Data and Software (ORD)</a>.
 </div>
