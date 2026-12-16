@@ -1,7 +1,7 @@
 ---
 layout: page
 title: FairOnChain
-menu: about
+menu: home
 permalink: /
 subtitle: Fair and modular blockchain data infrastructure for open science and society
 description: "FairOnChain: a European CHIST-ERA project building FAIR blockchain data infrastructure, with open datasets for Bitcoin, Ethereum, Gnosis and testnets."
