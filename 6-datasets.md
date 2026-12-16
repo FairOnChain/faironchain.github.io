@@ -450,6 +450,12 @@ N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudina
 
 A BibTeX entry is available on the [publications](/publications) page.
 
+<br/>
+
+### Collaborate with us
+
+Are you using these datasets, or planning to? We would like to hear about your work and to explore joint research, new networks or open tools: see [how to collaborate](/contact#collaborate).
+
 </div>
 
 

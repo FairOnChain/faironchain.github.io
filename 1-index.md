@@ -118,4 +118,16 @@ FairOnChain aims to address this problem by creating an **open** infrastructure 
 </div>
 </div>
 
+
+<div class="wrapper text-center" markdown="1">
+## Collaborate with us
+
+Are you working with blockchain data? We welcome researchers, developers and institutions who want to use our datasets in their research, extend the unified data model, build open tools or prepare a joint project.
+
+<br/>
+
+<h2 class="white-bg"><a class="blue" href="/contact#collaborate">&nbsp;GET IN TOUCH&nbsp;</a></h2>
+
+</div>
+
 {% include partners.html %}

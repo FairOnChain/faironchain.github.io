@@ -69,6 +69,11 @@ faq:
       The Open Prices data is served by the OpenPrice API through our gateway, gateway.deepmining.ch. The API needs a key, available on request.
       The documentation is at [gateway.deepmining.ch/docs](https://gateway.deepmining.ch/docs/) and the OpenAPI specification at
       [gateway.deepmining.ch/api-docs.json](https://gateway.deepmining.ch/api-docs.json).
+  - q: How can I collaborate with FairOnChain?
+    a: >-
+      We welcome researchers, developers and institutions who want to use our datasets in their research, test the unified data model or extend it to other blockchains,
+      build open tools on top of the data, or prepare a joint project.
+      [Write to us](/contact#collaborate) and tell us who you are and what you have in mind.
   - q: How can I contact the FairOnChain team?
     a: >-
       Write to `faironchain [at] listes.epfl.ch`, as shown on the [contact](/contact) page.
