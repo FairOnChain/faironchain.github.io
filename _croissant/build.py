@@ -476,7 +476,7 @@ PRICE = {
     "chain_id": (I, "Chain id (1)"), "sqrt_price_x96": (T, "Pool price after the swap, as sqrt(price) * 2^96 (v3 pools), " + AMOUNT),
     "liquidity": (T, "Pool liquidity after the swap (v3 pools), " + AMOUNT), "tick": (I, "Pool tick after the swap (v3 pools)"),
     "extraction_run_id": (T, "Identifier of the extraction run"), "schema_version": (T, "Version of the file format"),
-    "extraction_timestamp_utc": (D, "Time of the extraction (UTC)"), "client_name": (T, "Ethereum client used for the extraction"),
+    "extraction_timestamp_utc": (D, "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed"), "client_name": (T, "Ethereum client used for the extraction"),
     "client_version": (T, "Version of the client"), "node_chain_id": (I, "Chain id reported by the node"),
     "node_head_block_at_extraction": (I, "Head block of the node at extraction time"),
     "node_sync_completion_block": (I, "Block up to which the node was synchronised"),
@@ -526,7 +526,7 @@ def price_column(name, header):
 def prices():
     meta = {
         "name": "Open Prices", "start": "2019-12-12", "end": "..", "dateModified": "2026-12-09",
-        "description": "Crypto-asset prices read directly from Ethereum mainnet by our own node: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and every swap of selected Uniswap v2 and v3, SushiSwap v2 and v3 and Curve pools, with the provenance of each row. Plain CSV files with UTC timestamps, updated daily, in "
+        "description": "Crypto-asset prices covering December 2019 to today, read from Ethereum mainnet through our own archive node: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and the swaps of selected Uniswap v2 and v3, SushiSwap v2 and v3 and Curve pools, with the provenance of each row. Historical data were extracted retrospectively; new data are added daily. Plain CSV files with UTC timestamps, in "
         + FILES + "/ethereum/prices/ (same download method as the blockchain datasets, see " + SITE + "/datasets). Documentation: https://fair.deepmining.ch/",
         "keywords": ["prices", "crypto-asset prices", "Chainlink", "Uniswap", "SushiSwap", "Curve", "DEX", "Ethereum", "DeFi"],
     }

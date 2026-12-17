@@ -237,7 +237,7 @@ menu: datasets
     {
       "@type": "Dataset",
       "name": "Open Prices",
-      "description": "Crypto-asset prices read directly from Ethereum mainnet by our own node since December 2019: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and every swap of selected Uniswap, SushiSwap and Curve pools, with the provenance of each row. Plain CSV files with UTC timestamps, updated daily.",
+      "description": "Crypto-asset prices covering December 2019 to today, read from Ethereum mainnet through our own archive node: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and the swaps of selected Uniswap, SushiSwap and Curve pools, with the provenance of each row. Historical data were extracted retrospectively; new data are added daily. Plain CSV files with UTC timestamps.",
       "url": "https://www.faironchain.org/datasets#open-prices",
       "sameAs": "https://fair.deepmining.ch/ethereum",
       "dateModified": "2026-12-16",
@@ -394,7 +394,7 @@ This page also carries schema.org Dataset metadata, read by search engines such 
 
 ## Open Prices {#open-prices}
 
-Open Prices is a companion dataset of crypto-asset prices (ETH, LINK, UNI, AAVE, COMP and stablecoins), read directly from Ethereum mainnet since December 2019: Chainlink oracle rounds and swap events of Uniswap, SushiSwap and Curve pools. It is published as plain CSV files with UTC timestamps (36 GB), updated daily, in `ethereum/prices/` on the file server, and documented at [fair.deepmining.ch](https://fair.deepmining.ch/){:target="_blank"}. The same prices are served by the OpenPrice API, documented at [gateway.deepmining.ch/docs](https://gateway.deepmining.ch/docs/){:target="_blank"}; API keys are available on request.
+Open Prices is a companion dataset of crypto-asset prices (ETH, LINK, UNI, AAVE, COMP and stablecoins) covering December 2019 to today, read directly from Ethereum mainnet: Chainlink oracle rounds and swap events of Uniswap, SushiSwap and Curve pools. It is published as plain CSV files with UTC timestamps (36 GB), updated daily, in `ethereum/prices/` on the file server, and documented at [fair.deepmining.ch](https://fair.deepmining.ch/){:target="_blank"}. The same prices are served by the OpenPrice API, documented at [gateway.deepmining.ch/docs](https://gateway.deepmining.ch/docs/){:target="_blank"}; API keys are available on request.
 
 </div>
 

@@ -52,7 +52,7 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.1",
   "name": "Open Prices",
-  "description": "Crypto-asset prices read directly from Ethereum mainnet by our own node: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and every swap of selected Uniswap v2 and v3, SushiSwap v2 and v3 and Curve pools, with the provenance of each row. Plain CSV files with UTC timestamps, updated daily, in https://files.deepmining.ch/files/ethereum/prices/ (same download method as the blockchain datasets, see https://www.faironchain.org/datasets). Documentation: https://fair.deepmining.ch/",
+  "description": "Crypto-asset prices covering December 2019 to today, read from Ethereum mainnet through our own archive node: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and the swaps of selected Uniswap v2 and v3, SushiSwap v2 and v3 and Curve pools, with the provenance of each row. Historical data were extracted retrospectively; new data are added daily. Plain CSV files with UTC timestamps, in https://files.deepmining.ch/files/ethereum/prices/ (same download method as the blockchain datasets, see https://www.faironchain.org/datasets). Documentation: https://fair.deepmining.ch/",
   "url": "https://fair.deepmining.ch/",
   "sameAs": "https://files.deepmining.ch/files/ethereum/prices/",
   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -461,7 +461,7 @@
           "@type": "cr:Field",
           "@id": "chainlink/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -964,7 +964,7 @@
           "@type": "cr:Field",
           "@id": "aave_eth_sushiswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -1827,7 +1827,7 @@
           "@type": "cr:Field",
           "@id": "aave_usdc_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -2660,7 +2660,7 @@
           "@type": "cr:Field",
           "@id": "aave_usdt_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -3493,7 +3493,7 @@
           "@type": "cr:Field",
           "@id": "aave_weth_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -4281,7 +4281,7 @@
           "@type": "cr:Field",
           "@id": "comp_eth_sushiswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -5144,7 +5144,7 @@
           "@type": "cr:Field",
           "@id": "comp_usdc_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -5977,7 +5977,7 @@
           "@type": "cr:Field",
           "@id": "comp_usdt_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -6765,7 +6765,7 @@
           "@type": "cr:Field",
           "@id": "comp_weth_uniswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -7628,7 +7628,7 @@
           "@type": "cr:Field",
           "@id": "comp_weth_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -8401,7 +8401,7 @@
           "@type": "cr:Field",
           "@id": "crvusd_weth_curve/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -9234,7 +9234,7 @@
           "@type": "cr:Field",
           "@id": "eth_usdc_uniswap_v3_005/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -10022,7 +10022,7 @@
           "@type": "cr:Field",
           "@id": "link_eth_sushiswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -10885,7 +10885,7 @@
           "@type": "cr:Field",
           "@id": "link_eth_sushiswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -11718,7 +11718,7 @@
           "@type": "cr:Field",
           "@id": "link_usdc_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -12551,7 +12551,7 @@
           "@type": "cr:Field",
           "@id": "link_usdt_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -13339,7 +13339,7 @@
           "@type": "cr:Field",
           "@id": "link_weth_uniswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -14202,7 +14202,7 @@
           "@type": "cr:Field",
           "@id": "link_weth_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -15035,7 +15035,7 @@
           "@type": "cr:Field",
           "@id": "uni_eth_sushiswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -15868,7 +15868,7 @@
           "@type": "cr:Field",
           "@id": "uni_usdc_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -16701,7 +16701,7 @@
           "@type": "cr:Field",
           "@id": "uni_usdt_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -17489,7 +17489,7 @@
           "@type": "cr:Field",
           "@id": "uni_weth_uniswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -18352,7 +18352,7 @@
           "@type": "cr:Field",
           "@id": "uni_weth_uniswap_v3_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -19140,7 +19140,7 @@
           "@type": "cr:Field",
           "@id": "weth_usdc_uniswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
@@ -19958,7 +19958,7 @@
           "@type": "cr:Field",
           "@id": "weth_usdt_uniswap_v2_03/extraction_timestamp_utc",
           "name": "extraction_timestamp_utc",
-          "description": "Time of the extraction (UTC)",
+          "description": "Start time of the extraction run (UTC), identical for all rows of a run; not the time the event was first observed",
           "dataType": "sc:DateTime",
           "source": {
             "fileSet": {
