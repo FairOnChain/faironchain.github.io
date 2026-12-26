@@ -14,7 +14,7 @@ menu: datasets
   "name": "FairOnChain Blockchain Data Catalog",
   "description": "Catalog of open blockchain datasets following the FAIR principles: raw and unified on-chain data for Bitcoin, Ethereum, Gnosis and the Hoodi testnet, extracted from our own nodes and updated daily, an archive of the retired Holesky testnet, and the Open Prices dataset of crypto-asset prices read from Ethereum mainnet.",
   "url": "https://www.faironchain.org/datasets",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-26",
   "keywords": ["blockchain", "cryptocurrency", "open data", "FAIR data", "Bitcoin", "Ethereum", "Gnosis", "Hoodi", "Holesky", "crypto-asset prices"],
   "creator": {
     "@type": "Organization",
@@ -32,7 +32,7 @@ menu: datasets
       "name": "Bitcoin On-Chain Data",
       "description": "Complete Bitcoin blockchain data since the genesis block (3 January 2009), extracted from our own node and updated daily: raw blocks, transactions with their inputs and outputs, and witness data (JSON Lines, xz), plus unified tables following the FairOnChain unified data model.",
       "url": "https://www.faironchain.org/datasets#bitcoin",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-26",
       "keywords": ["Bitcoin", "BTC", "blockchain", "cryptocurrency"],
       "creator": {
         "@type": "Organization",
@@ -75,7 +75,7 @@ menu: datasets
       "name": "Ethereum On-Chain Data",
       "description": "Complete Ethereum blockchain data since the first block (30 July 2015), extracted from our own nodes and updated daily: raw blocks, transactions, traces, logs, native, ERC-20 and ERC-721 transfers and contract creations (CSV, xz), plus unified tables following the FairOnChain unified data model.",
       "url": "https://www.faironchain.org/datasets#ethereum",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-26",
       "keywords": ["Ethereum", "ETH", "blockchain", "smart contracts", "cryptocurrency"],
       "creator": {
         "@type": "Organization",
@@ -240,7 +240,7 @@ menu: datasets
       "description": "Crypto-asset prices covering December 2019 to today, read from Ethereum mainnet through our own archive node: Chainlink oracle rounds (ETH, LINK, UNI, AAVE, COMP, USDC and USDT in USD) and the swaps of selected Uniswap, SushiSwap and Curve pools, with the provenance of each row. Historical data were extracted retrospectively; new data are added daily. Plain CSV files with UTC timestamps.",
       "url": "https://www.faironchain.org/datasets#open-prices",
       "sameAs": "https://fair.deepmining.ch/ethereum",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "keywords": ["prices", "crypto-asset prices", "Chainlink", "Uniswap", "SushiSwap", "Curve", "DeFi", "Ethereum"],
       "creator": {
         "@type": "Organization",
